@@ -1,0 +1,3 @@
+# Filet de sécurité : ne jamais versionner de secrets
+*secret*
+*.local
