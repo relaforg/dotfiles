@@ -3,7 +3,9 @@
 	acp = "!f() { git add . && git commit -m \"$1\" && git push origin HEAD; }; f"
 	close = "!f() { branch=$(git branch --show-current) && git rebase dev && git tag archive/$branch && git push origin archive/$branch && git checkout dev && git branch -D $branch; }; f"
 [user]
-	email = remi.laforgue@gmail.com
+	email = laforgueremi@gmail.com
 	name = relaforg
 [push]
 	autoSetupRemote = true
+[init]
+	defaultBranch = main

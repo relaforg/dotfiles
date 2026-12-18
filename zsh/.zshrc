@@ -152,7 +152,27 @@ export PATH="$PATH:/home/relaforg/.local/bin"
 [[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets
 alias py="python3"
 alias tree="tree -a -I '.git'"
+
+# Supprime les branches locales entièrement mergées dans main (pas dans HEAD, contrairement à gbda).
+# -D est sans risque ici : --merged a déjà vérifié que tous les commits sont dans main.
+gbclean() {
+  local main=$(git_main_branch)
+  [[ -n "$main" ]] || return 1
+  git for-each-ref --merged="$main" --format='%(refname:short)' refs/heads/ |
+    grep -vxF -e "$main" -e "$(git branch --show-current)" |
+    xargs -r git branch -d
+}
 # export UV_CACHE_DIR="$HOME/goinfre/.uv_cache"
+
+export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+
+lextest() {
+  make -C .. &&
+  mkdir -p .work &&
+  printf '%s\n' "$@" > .work/select.list &&
+  SELECT="$PWD/.work/select.list" ./scripts/run.sh \
+    $(printf '%s\n' "$@" | cut -d/ -f1 | awk '!s[$0]++')
+}
 
 export PATH="$HOME/opt/cross/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
